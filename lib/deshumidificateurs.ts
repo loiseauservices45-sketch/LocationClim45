@@ -4,6 +4,8 @@
 // la page se met à jour toute seule.
 //
 // Prix validés par le gérant (28 oct. et 2 nov. 2026).
+// 2 déc. 2026 : modèle maison aligné sur la grille des climatiseurs
+// (3 jours / 1 semaine) + 2 semaines et 1 mois ; caution passée à 300 €.
 // ⚠ Caractéristiques à remplacer par celles des appareils réellement achetés.
 // ─────────────────────────────────────────────────────────────
 
@@ -16,7 +18,7 @@ export type ModeleDeshu = {
   capacite: string;        // ex. « 20 à 30 L / jour »
   pourQui: string;         // une phrase
   points: string[];        // liste à coches
-  prix: PrixDeshu[];       // 3 durées, celle du milieu mise en avant
+  prix: PrixDeshu[];       // 3 ou 4 durées ; la 2e est mise en avant
   caution: string;
   complement?: string;     // phrase en plus sous les prix (facultatif)
   photo?: { src: string; alt: string; largeur: number; hauteur: number }; // à ajouter après l'achat
@@ -36,11 +38,12 @@ export const DESHUMIDIFICATEURS: ModeleDeshu[] = [
       "Arrêt automatique quand le bac est plein",
     ],
     prix: [
-      { duree: "1 semaine", prix: "89 €" },
-      { duree: "2 semaines", prix: "149 €" },
-      { duree: "1 mois", prix: "199 €" },
+      { duree: "3 jours", prix: "74 €" },
+      { duree: "1 semaine", prix: "134 €" },
+      { duree: "2 semaines", prix: "224 €" },
+      { duree: "1 mois", prix: "324 €" },
     ],
-    caution: "150 €",
+    caution: "300 €",
   },
   {
     id: "pro",

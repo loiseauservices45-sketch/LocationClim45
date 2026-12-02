@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import PageLegale from "@/components/PageLegale";
 import { SITE } from "@/lib/site";
+import { DESHUMIDIFICATEURS } from "@/lib/deshumidificateurs";
 
 export const metadata: Metadata = {
   title: "Conditions générales de vente",
-  description: "Conditions générales de location de climatiseurs mobiles LocationClim45 : réservation, tarifs, caution, livraison, annulation.",
+  description: "Conditions générales de location de climatiseurs mobiles et de déshumidificateurs LocationClim45 : réservation, tarifs, caution, livraison, annulation.",
 };
 
 // ─────────────────────────────────────────────────────────────
@@ -14,15 +15,19 @@ export const metadata: Metadata = {
 // ─────────────────────────────────────────────────────────────
 const CGV = {
   dureeMin: "3 jours",
+  // [durée, climatiseur, déshumidificateur maison]
   tarifs: [
-    ["3 jours (week-end)", "74 €"],
-    ["7 jours (semaine)", "134 €"],
-    ["30 jours (mois)", "384 €"],
+    ["3 jours (week-end)", "74 €", "74 €"],
+    ["7 jours (semaine)", "134 €", "134 €"],
+    ["14 jours (2 semaines)", "—", "224 €"],
+    ["30 jours (mois)", "384 €", "324 €"],
   ],
   arrhesPourcent: "30\u00a0%",
   delaiAnnulation: "72 heures",
-  caution: "150 €",
-  valeurRemplacement: "250 €",
+  caution: "150 €",                 // climatiseur
+  cautionDeshu: "300 €",            // déshumidificateur
+  valeurRemplacement: "250 €",      // climatiseur
+  valeurRemplacementDeshu: "400 €", // déshumidificateur
   forfaitImmobilisation: "74 €",
   penaliteRetard: "25 €",
   delaiNonRestitution: "7 jours",
@@ -33,12 +38,12 @@ export default function ConditionsGeneralesDeVente() {
   return (
     <PageLegale
       titre="Conditions générales de vente"
-      sousTitre="Conditions applicables à la location de climatiseurs mobiles LocationClim45, pour les particuliers comme pour les professionnels."
-      miseAJour="22 octobre 2026"
+      sousTitre="Conditions applicables à la location de climatiseurs mobiles et de déshumidificateurs LocationClim45, pour les particuliers comme pour les professionnels."
+      miseAJour="2 décembre 2026"
     >
       <h2>1. Objet</h2>
       <p>
-        Les présentes conditions générales de vente (CGV) s&apos;appliquent à toute location de matériel (climatiseurs mobiles et accessoires)
+        Les présentes conditions générales de vente (CGV) s&apos;appliquent à toute location de matériel (climatiseurs mobiles, déshumidificateurs et accessoires)
         proposée par {SITE.nom}. Toute réservation implique leur acceptation. Elles sont complétées par le contrat de location signé
         à la livraison ; en cas de contradiction, le contrat de location prévaut.
       </p>
@@ -51,8 +56,9 @@ export default function ConditionsGeneralesDeVente() {
 
       <h2>3. Matériel loué</h2>
       <p>
-        Le matériel est un climatiseur mobile livré avec sa télécommande, sa gaine d&apos;évacuation et, si nécessaire, une rallonge électrique.
-        Le modèle est attribué selon la surface à climatiser et les disponibilités au moment de la réservation.
+        Le matériel est soit un climatiseur mobile livré avec sa télécommande, sa gaine d&apos;évacuation et, si nécessaire, une rallonge électrique,
+        soit un déshumidificateur livré avec son bac à eau et, selon le modèle et l&apos;installation, un tuyau d&apos;évacuation.
+        Le modèle est attribué selon la surface à traiter et les disponibilités au moment de la réservation.
         Le loueur peut fournir un modèle de capacité équivalente ou supérieure, sans supplément.
       </p>
 
@@ -73,10 +79,13 @@ export default function ConditionsGeneralesDeVente() {
 
       <h2>6. Tarifs</h2>
       <table>
-        <thead><tr><th>Durée</th><th>Prix de la location (par appareil)</th></tr></thead>
-        <tbody>{CGV.tarifs.map(([d, p]) => <tr key={d}><td>{d}</td><td>{p}</td></tr>)}</tbody>
+        <thead><tr><th>Durée</th><th>Climatiseur (par appareil)</th><th>Déshumidificateur (par appareil)</th></tr></thead>
+        <tbody>{CGV.tarifs.map(([d, c, h]) => <tr key={d}><td>{d}</td><td>{c}</td><td>{h}</td></tr>)}</tbody>
       </table>
       <ul>
+        {DESHUMIDIFICATEURS.filter(x => x.id !== "maison").map(x => (
+          <li key={x.id}>{x.nom} : {x.prix.map(p => `${p.duree} ${p.prix}`).join(" · ")} (caution {x.caution}).</li>
+        ))}
         <li><strong>L&apos;installation et la mise en service sont toujours incluses.</strong></li>
         <li>La livraison et la récupération sont facturées en supplément, selon la distance et la durée de location. Le montant est indiqué dans le devis et confirmé avant la réservation.</li>
         <li>Les professionnels et les locations de longue durée ou de plusieurs appareils bénéficient d&apos;un devis personnalisé.</li>
@@ -122,7 +131,7 @@ export default function ConditionsGeneralesDeVente() {
 
       <h2>10. Caution</h2>
       <ul>
-        <li>Une caution de <strong>{CGV.caution} par appareil</strong> est demandée à la livraison.</li>
+        <li>Une caution est demandée à la livraison : <strong>{CGV.caution} par climatiseur</strong> et <strong>{CGV.cautionDeshu} par déshumidificateur</strong>.</li>
         <li>Mode privilégié : <strong>chèque, non encaissé</strong>, rendu au client à la récupération de l&apos;appareil en bon état.</li>
         <li>À défaut : paiement par carte bancaire via un lien sécurisé Stripe. Le montant est alors réellement débité, puis remboursé après la récupération. Selon les banques, le remboursement peut mettre 5 à 10 jours ouvrés à apparaître sur le compte du client.</li>
         <li>La caution peut être retenue, sur justificatif, en tout ou partie, pour couvrir les dommages, accessoires manquants, nettoyage exceptionnel ou sommes restant dues. Si ces montants dépassent la caution, la différence reste due par le client.</li>
@@ -131,9 +140,9 @@ export default function ConditionsGeneralesDeVente() {
       <h2>11. Livraison, installation et récupération</h2>
       <ul>
         <li>Le matériel est livré, installé et récupéré exclusivement par le loueur, à l&apos;adresse et au créneau convenus.</li>
-        <li>Le client (ou un adulte le représentant) doit être présent et permettre l&apos;accès au lieu d&apos;installation, qui doit disposer d&apos;une prise électrique et d&apos;une fenêtre permettant le passage de la gaine.</li>
+        <li>Le client (ou un adulte le représentant) doit être présent et permettre l&apos;accès au lieu d&apos;installation, qui doit disposer d&apos;une prise électrique et, pour un climatiseur, d&apos;une fenêtre permettant le passage de la gaine.</li>
         <li>En cas d&apos;absence au créneau convenu sans avoir prévenu au moins 24 heures à l&apos;avance, un nouveau déplacement pourra être facturé au tarif de la livraison.</li>
-        <li>L&apos;installation comprend la mise en place de l&apos;appareil, de la gaine d&apos;évacuation, les réglages et les explications d&apos;utilisation.</li>
+        <li>L&apos;installation comprend la mise en place de l&apos;appareil, de la gaine d&apos;évacuation (climatiseur) ou du tuyau d&apos;évacuation lorsqu&apos;il est utilisé (déshumidificateur), les réglages et les explications d&apos;utilisation.</li>
       </ul>
 
       <h2>12. Utilisation du matériel</h2>
@@ -143,8 +152,13 @@ export default function ConditionsGeneralesDeVente() {
         <li>ne pas le déplacer hors de l&apos;adresse de livraison, ne pas le prêter ni le sous-louer ;</li>
         <li>ne pas l&apos;ouvrir, le démonter, le modifier ou tenter de le réparer ;</li>
         <li>le maintenir debout, ne pas obstruer ses grilles et le débrancher en cas d&apos;anomalie, puis prévenir le loueur.</li>
+        <li>pour un déshumidificateur : vider le bac lorsqu&apos;il est plein ou, si le tuyau d&apos;évacuation est utilisé, le laisser raccordé à une évacuation adaptée, sans le plier ni le déplacer ; ne pas pencher ni coucher l&apos;appareil lorsqu&apos;il contient de l&apos;eau. Le loueur n&apos;est pas responsable d&apos;un débordement causé par un bac non vidé ou un tuyau déplacé, sauf défaut de l&apos;appareil ;</li>
         <li>La consommation électrique de l&apos;appareil est à la charge du client.</li>
       </ul>
+      <p>
+        Un déshumidificateur réduit l&apos;humidité de l&apos;air ; il ne traite pas la cause d&apos;un problème d&apos;humidité (fuite, infiltration,
+        remontées capillaires, défaut de ventilation). Les conseils du loueur sont donnés à titre indicatif : aucun taux d&apos;humidité ni délai de séchage n&apos;est garanti.
+      </p>
 
       <h2>13. Panne</h2>
       <p>
@@ -157,7 +171,7 @@ export default function ConditionsGeneralesDeVente() {
       <ul>
         <li>Le client a la garde du matériel de la livraison jusqu&apos;à sa récupération et répond de sa perte, de son vol ou de sa détérioration, hors usure normale.</li>
         <li>Dommage réparable : le coût de la réparation, sur justificatif.</li>
-        <li>Appareil irréparable, perdu ou volé : une valeur de remplacement forfaitaire de <strong>{CGV.valeurRemplacement} par climatiseur</strong>, ainsi qu&apos;un forfait d&apos;immobilisation de <strong>{CGV.forfaitImmobilisation}</strong> correspondant au délai de remplacement.</li>
+        <li>Appareil irréparable, perdu ou volé : une valeur de remplacement forfaitaire de <strong>{CGV.valeurRemplacement} par climatiseur</strong> ou de <strong>{CGV.valeurRemplacementDeshu} par déshumidificateur</strong>, ainsi qu&apos;un forfait d&apos;immobilisation de <strong>{CGV.forfaitImmobilisation}</strong> correspondant au délai de remplacement.</li>
         <li>En cas de vol, le client transmet au loueur une copie de son dépôt de plainte dans les 48 heures.</li>
       </ul>
 

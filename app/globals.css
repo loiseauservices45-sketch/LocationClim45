@@ -568,6 +568,7 @@ body { overflow-x: hidden !important; }
 .lc-deshu-prix .lc-deshu-prix-vedette { background: linear-gradient(160deg,#0A2148,#1D4ED8); }
 .lc-deshu-prix .lc-deshu-prix-vedette span { color: #BAE6FD; }
 .lc-deshu-prix .lc-deshu-prix-vedette strong { color: #FFFFFF; }
+.lc-deshu-prix-4 { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .lc-deshu-note { font-size: 13.5px; color: #475569; margin-bottom: 18px; }
 @media (max-width: 860px) {
   .lc-deshu-hero { padding: 24px 18px; border-radius: 26px; }

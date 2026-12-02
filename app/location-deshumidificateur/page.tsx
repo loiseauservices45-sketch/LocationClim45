@@ -9,11 +9,11 @@ import { SITE, TEXTES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Location Déshumidificateur Orléans & Loiret — Livré et installé",
-  description: "Location de déshumidificateur à Orléans et dans le Loiret dès 89 € la semaine : pièce humide, cave, dégât des eaux, chantier. Livré, installé et récupéré. Particuliers et professionnels.",
+  description: "Location de déshumidificateur à Orléans et dans le Loiret dès 74 € les 3 jours : pièce humide, cave, dégât des eaux, chantier. Livré, installé et récupéré. Particuliers et professionnels.",
   alternates: { canonical: "/location-deshumidificateur" },
   openGraph: {
     title: "Location de déshumidificateur à Orléans et dans le Loiret",
-    description: "Livré, installé, réglé et récupéré. Particuliers et professionnels, dès 89 € la semaine.",
+    description: "Livré, installé, réglé et récupéré. Particuliers et professionnels, dès 74 € les 3 jours.",
     url: "/location-deshumidificateur",
     locale: "fr_FR",
     type: "website",
@@ -60,7 +60,7 @@ function FicheDeshu({ m, inverse }: { m: ModeleDeshu; inverse: boolean }) {
         <ul className="lc-coches">
           {m.points.map(p => <li key={p}><Icone nom="coche" taille={18} couleur="#0284C7" epaisseur={2.6} />{p}</li>)}
         </ul>
-        <div className="lc-deshu-prix">
+        <div className={"lc-deshu-prix" + (m.prix.length === 4 ? " lc-deshu-prix-4" : "")}>
           {m.prix.map((p, k) => (
             <div key={p.duree} className={k === 1 ? "lc-deshu-prix-vedette" : undefined}>
               <span>{p.duree}</span>
@@ -92,7 +92,7 @@ const LOCATION = [
   "Un conseil gratuit pour choisir le bon appareil",
   "Livré chez vous : rien à porter",
   "Installé et réglé par nos soins",
-  "Vous payez seulement la durée utile, dès 89 € la semaine",
+  "Vous payez seulement la durée utile, dès 74 € les 3 jours",
   "On revient le chercher : rien à stocker",
   "Un appareil nettoyé et contrôlé entre chaque location",
   "Joignables 7j/7, de 8 h à 20 h",
