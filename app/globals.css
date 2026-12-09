@@ -606,6 +606,9 @@ body { overflow-x: hidden !important; }
 
 /* ─── Fiches déshumidificateurs (format des fiches climatiseurs) ─── */
 .lc-fiche-deshu .lc-fiche-photo { background: radial-gradient(circle at 50% 55%, #FFFFFF, #DCEBF7 72%); }
+/* Photo du déshumidificateur : cadrage centré sur l'appareil, plus haute sur téléphone */
+.lc-fiche-deshu .lc-fiche-photo img { object-position: center 45%; }
+@media (max-width: 860px) { .lc-fiche-deshu .lc-fiche-photo { min-height: 460px; } }
 .lc-fiche-dessin { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .lc-fiche-dessin svg { width: 190px; height: auto; }
 .lc-fiche-deshu .lc-deshu-capacite { margin-top: -2px; }
