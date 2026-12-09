@@ -44,6 +44,7 @@ export const DESHUMIDIFICATEURS: ModeleDeshu[] = [
       { duree: "1 mois", prix: "324 €" },
     ],
     caution: "300 €",
+    photo: { src: "/images/deshumidificateur-delonghi.webp", alt: "Déshumidificateur De'Longhi à louer chez LocationClim45, livré et installé à Orléans et dans le Loiret", largeur: 900, hauteur: 1342 },
   },
   {
     id: "pro",
